@@ -69,5 +69,5 @@ output/recordings/    # call recordings
 ## Tests
 
 ```bash
-python -m pytest tests
+python -m unittest discover tests
 ```
