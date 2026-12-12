@@ -2,6 +2,7 @@ from bot.server import (
     serve_servers,
 )
 from bot.caller import place_call
+from bot.simulate import run_simulation
 from bot.config import validate_config
 from enums.dir import OUTPUT_DIR, RECORDING_DIR, REPORT_DIR, TRANSCRIPT_DIR
 from util.cmds import build_parser
@@ -40,6 +41,8 @@ def main() -> None:
         place_call()
     elif args.command == "run":
         run_server_and_call(args.host, args.port)
+    elif args.command == "simulate":
+        run_simulation(args.scenario)
     elif args.command == "validate":
         validate_environment(require_twilio=args.twilio)
     else:
